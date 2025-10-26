@@ -1,0 +1,17 @@
+Added Strategy Design Pattern to the project:
+
+1. New package: com.SLIIT.apartment_sales_system.strategy
+   - PricingStrategy.java (interface)
+   - FixedPriceStrategy.java
+   - DiscountStrategy.java
+   - PricingContext.java (resolver / context)
+
+2. Modified payload/PaymentRequest.java
+   - Added optional 'pricingStrategy' String field.
+
+3. Modified service/PaymentService.java
+   - Uses PricingContext.apply(...) to compute finalAmount before calling external payment gateway.
+
+Integration notes:
+- To use discount strategy, set pricingStrategy = "DISCOUNT" in PaymentRequest (e.g., via JSON).
+- Default behavior is FIXED (no change).

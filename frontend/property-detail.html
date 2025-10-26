@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details - ApartmentHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-building text-blue-600 text-2xl mr-2"></i>
+                        <span class="text-2xl font-bold text-gray-800">ApartmentHub</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Home</a>
+                    <a href="properties.html" class="text-gray-700 hover:text-blue-600 transition">Properties</a>
+                    <a href="index.html#about" class="text-gray-700 hover:text-blue-600 transition">About</a>
+                    <a href="index.html#contact" class="text-gray-700 hover:text-blue-600 transition">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div id="guestNav" class="flex items-center space-x-4">
+                        <a href="login.html" class="text-gray-700 hover:text-blue-600 transition">Login</a>
+                        <a href="register.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Sign Up</a>
+                    </div>
+                    <div id="userNav" class="hidden flex items-center space-x-4">
+                        <a href="dashboard.html" class="text-gray-700 hover:text-blue-600 transition">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                        </a>
+                        <button id="logoutBtn" class="text-gray-700 hover:text-red-600 transition">
+                            <i class="fas fa-sign-out-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Property Details Section -->
+    <section class="pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Back Button -->
+            <a href="properties.html" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6">
+                <i class="fas fa-arrow-left mr-2"></i>Back to Properties
+            </a>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="text-center py-12">
+                <i class="fas fa-spinner fa-spin text-4xl text-blue-600"></i>
+                <p class="mt-4 text-gray-600">Loading property details...</p>
+            </div>
+
+            <!-- Property Content -->
+            <div id="propertyContent" class="hidden">
+                <!-- Property Header -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+                    <!-- Main Image -->
+                    <div class="relative h-96 bg-gray-300">
+                        <img id="propertyImage" src="" alt="Property" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span id="statusBadge" class="px-4 py-2 rounded-full text-white font-semibold"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Gallery Thumbnails -->
+                    <div id="imageGallery" class="hidden p-4 bg-gray-50 border-t">
+                        <h3 class="text-sm font-semibold text-gray-700 mb-3">Property Images</h3>
+                        <div id="imageThumbnails" class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
+                            <!-- Thumbnails will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <h1 id="propertyTitle" class="text-4xl font-bold text-gray-800 mb-2"></h1>
+                                <p id="propertyLocation" class="text-xl text-gray-600 flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <p id="propertyPrice" class="text-4xl font-bold text-blue-600"></p>
+                            </div>
+                        </div>
+
+                        <!-- Property Features -->
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                <i class="fas fa-bed text-blue-600 text-2xl mb-2"></i>
+                                <p id="propertyBedrooms" class="text-2xl font-bold text-gray-800"></p>
+                                <p class="text-gray-600">Bedrooms</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                <i class="fas fa-bath text-blue-600 text-2xl mb-2"></i>
+                                <p id="propertyBathrooms" class="text-2xl font-bold text-gray-800"></p>
+                                <p class="text-gray-600">Bathrooms</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg text-center">
+                                <i class="fas fa-ruler-combined text-blue-600 text-2xl mb-2"></i>
+                                <p id="propertySquareFootage" class="text-2xl font-bold text-gray-800"></p>
+                                <p class="text-gray-600">Sq Ft</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div id="actionButtons" class="flex gap-4">
+                            <button id="bookViewingBtn" class="flex-1 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-semibold">
+                                <i class="fas fa-calendar-check mr-2"></i>Book a Viewing
+                            </button>
+                            <button id="makeOfferBtn" class="flex-1 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                                <i class="fas fa-dollar-sign mr-2"></i>Make an Offer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description and Details -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Description</h2>
+                            <p id="propertyDescription" class="text-gray-600 leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Property Details</h2>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="border-b border-gray-200 pb-3">
+                                    <p class="text-gray-600">Property ID</p>
+                                    <p id="propertyId" class="font-semibold text-gray-800"></p>
+                                </div>
+                                <div class="border-b border-gray-200 pb-3">
+                                    <p class="text-gray-600">Date Posted</p>
+                                    <p id="propertyDate" class="font-semibold text-gray-800"></p>
+                                </div>
+                                <div class="border-b border-gray-200 pb-3">
+                                    <p class="text-gray-600">Status</p>
+                                    <p id="propertyStatusText" class="font-semibold text-gray-800"></p>
+                                </div>
+                                <div class="border-b border-gray-200 pb-3">
+                                    <p class="text-gray-600">Listed By</p>
+                                    <p id="propertyListedBy" class="font-semibold text-gray-800"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Card -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-lg shadow-lg p-8 sticky top-24">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Contact Agent</h3>
+                            <div class="mb-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mr-4">
+                                        <i class="fas fa-user text-blue-600 text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <p id="agentName" class="font-semibold text-gray-800"></p>
+                                        <p id="agentEmail" class="text-gray-600 text-sm"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <button class="w-full bg-gray-800 text-white px-6 py-3 rounded-lg hover:bg-gray-900 transition font-semibold mb-3">
+                                <i class="fas fa-envelope mr-2"></i>Send Message
+                            </button> -->
+                            <!-- <button class="w-full bg-gray-200 text-gray-800 px-6 py-3 rounded-lg hover:bg-gray-300 transition font-semibold">
+                                <i class="fas fa-phone mr-2"></i>Call Agent
+                            </button> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Book a Viewing</h3>
+                <button id="closeBookingModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="bookingAlert" class="hidden mb-4 p-4 rounded-lg"></div>
+
+            <form id="bookingForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Date & Time</label>
+                    <input type="datetime-local" id="viewingDateTime" required
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Notes (Optional)</label>
+                    <textarea id="bookingNotes" rows="3"
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 resize-none"
+                              placeholder="Add any special requests or questions..."></textarea>
+                    <p class="text-xs text-gray-500 mt-1">Let the agent know if you have any specific requirements or questions</p>
+                </div>
+                
+                <button type="submit" id="submitBookingBtn"
+                        class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-semibold">
+                    <i class="fas fa-calendar-check mr-2"></i>Request Viewing
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Make an Offer</h3>
+                <button id="closePaymentModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="paymentAlert" class="hidden mb-4 p-4 rounded-lg"></div>
+
+            <form id="paymentForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Deposit Amount (Full Property Price)</label>
+                    <input type="number" id="depositAmount" required step="0.01" readonly
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                           placeholder="Property price will be set automatically">
+                    <p class="text-sm text-gray-500 mt-1">You must pay the full property price as deposit</p>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Payment Token</label>
+                    <input type="text" id="paymentToken" required
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                           placeholder="mock_success_token">
+                    <p class="text-sm text-gray-500 mt-1">Use "mock_success_token" for successful payment</p>
+                </div>
+                
+                <button type="submit" id="submitPaymentBtn"
+                        class="w-full bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                    <i class="fas fa-dollar-sign mr-2"></i>Submit Offer
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-gray-400">
+                <p>&copy; 2025 ApartmentHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/property-detail.js"></script>
+</body>
+</html>
